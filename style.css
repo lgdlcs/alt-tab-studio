@@ -172,24 +172,37 @@ svg { display: block; }
   color: var(--ink);
 }
 .switcher {
+  position: relative;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
   background: var(--ink); border-radius: var(--r-xl); padding: 18px;
   box-shadow: 0 30px 60px -24px rgba(20,26,46,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
 }
+/* calque orange morphant placé derrière la tuile active (dimensions/position pilotées en JS) */
+.morph-layer {
+  position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 0; pointer-events: none;
+  transform-origin: center; will-change: transform;
+  filter: drop-shadow(0 10px 20px rgba(232,122,93,0.4));
+}
+.morph-blob { fill: var(--accent); }
 .tile {
+  position: relative; z-index: 1;
   display: flex; flex-direction: column; align-items: center; gap: 10px;
   padding: 18px 10px; border-radius: var(--r-sm); cursor: pointer;
   background: transparent; border: 1px solid transparent;
   color: var(--cream-soft); font-family: var(--body);
-  transition: all 0.5s var(--ease);
+  transition: color 0.5s var(--ease), transform 0.5s var(--ease);
 }
 .tile-ico { width: 30px; height: 30px; }
 .tile-ico svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .tile-name { font-size: 0.74rem; font-weight: 500; text-align: center; line-height: 1.2; }
 .tile.is-active {
-  background: var(--accent); color: var(--on-accent);
-  border-color: rgba(255,255,255,0.25);
+  color: var(--on-accent);
   transform: translateY(-3px) scale(1.03);
+}
+/* fallback si JS/anime.js absent : le blob reste caché, on garde un highlight propre */
+.no-morph .morph-layer { display: none; }
+.no-morph .tile.is-active {
+  background: var(--accent); border-radius: var(--r-sm);
   box-shadow: 0 14px 30px -10px rgba(232,122,93,0.7);
 }
 .switch-caption {
@@ -260,11 +273,6 @@ svg { display: block; }
   padding: 5px 12px; border-radius: var(--r-pill);
 }
 .offer-flag-alt { background: transparent; color: var(--cream-soft); border: 1px solid var(--line-cream); }
-.offer-idx {
-  font-family: var(--display); font-weight: 700; font-size: 1.4rem;
-  opacity: 0.35;
-}
-.offer-main .offer-idx { color: var(--accent); opacity: 1; }
 .offer h3 {
   font-family: var(--display); font-weight: 700;
   font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.02; letter-spacing: -0.8px;

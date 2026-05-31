@@ -59,6 +59,10 @@
           <span class="switch-hint">Des exemples d'outils réalisables sur mesure pour vous</span>
         </div>
         <div class="switcher" id="switcher" role="img" aria-label="Exemples d'applications métier sur mesure">
+          <!-- highlight orange (forme cubique à coins arrondis) déplacé + pulsé derrière la tuile active -->
+          <svg class="morph-layer" id="morph-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="morph-blob" id="morph-blob" d="M24,3 L76,3 C88,3 97,12 97,24 L97,76 C97,88 88,97 76,97 L24,97 C12,97 3,88 3,76 L3,24 C3,12 12,3 24,3 Z"/>
+          </svg>
           <!-- tiles injected/styled below -->
           <button class="tile is-active" data-label="Réservation en ligne">
             <span class="tile-ico">
@@ -122,13 +126,25 @@
         </div>
       </div>
 
-      <p class="guide reveal">Vous voulez être visible et contactable&nbsp;? → <strong>un site.</strong> Vous voulez gérer votre quotidien - rendez-vous, devis, clients&nbsp;? → <strong>un logiciel sur mesure.</strong> La plupart commencent par le site.</p>
+      <p class="guide reveal">Vous voulez être visible et contactable&nbsp;? → <strong>un site.</strong><br>Vous voulez gérer votre quotidien - rendez-vous, devis, clients&nbsp;? → <strong>un logiciel sur mesure.</strong> La plupart commencent par le site.</p>
 
       <div class="offers">
+        <article class="offer offer-sub reveal">
+          <header class="offer-top">
+            <span class="offer-flag offer-flag-alt">Pour démarrer</span>
+          </header>
+          <h3>Site vitrine</h3>
+          <p>Une présence web pro, rapide et bien référencée pour être trouvé et contacté. Souvent la première étape avant d'aller plus loin.</p>
+          <ul class="offer-list">
+            <li>En ligne vite, sans prise de tête</li>
+            <li>Optimisé pour Google &amp; le mobile</li>
+            <li>Contenus modifiables sans toucher au code</li>
+          </ul>
+        </article>
+
         <article class="offer offer-main reveal">
           <header class="offer-top">
             <span class="offer-flag">Notre spécialité</span>
-            <span class="offer-idx">A</span>
           </header>
           <h3>Logiciel<br>sur mesure</h3>
           <p class="offer-aka">aussi appelé « application métier »</p>
@@ -137,20 +153,6 @@
             <li>Pensé autour de votre façon de travailler</li>
             <li>Automatise les tâches répétitives</li>
             <li>Évolue avec votre entreprise</li>
-          </ul>
-        </article>
-
-        <article class="offer offer-sub reveal">
-          <header class="offer-top">
-            <span class="offer-flag offer-flag-alt">Pour démarrer</span>
-            <span class="offer-idx">B</span>
-          </header>
-          <h3>Site vitrine</h3>
-          <p>Une présence web pro, rapide et bien référencée pour être trouvé et contacté. Souvent la première étape avant d'aller plus loin.</p>
-          <ul class="offer-list">
-            <li>En ligne vite, sans prise de tête</li>
-            <li>Optimisé pour Google &amp; le mobile</li>
-            <li>Contenus modifiables sans toucher au code</li>
           </ul>
         </article>
       </div>
@@ -347,6 +349,7 @@
     </div>
   </footer>
 
+  <script src="anime.iife.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

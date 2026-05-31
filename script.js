@@ -136,6 +136,67 @@ window.addEventListener('scroll', function () {
   });
 })();
 
+// ============ HERO ARROW (animation d'apparition) ============
+(function () {
+  var arrow = document.querySelector('.hero-arrow');
+  var animate = window.anime && window.anime.animate;
+  if (!arrow) return;
+  var d1 = arrow.querySelector('.d1');
+  var d2 = arrow.querySelector('.d2');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // sans anime.js ou en reduced-motion : flèche affichée telle quelle (pas d'apparition)
+  if (typeof animate !== 'function' || reduce) return;
+
+  // état initial : invisible + tracés masqués (pathLength="1")
+  arrow.style.opacity = '0';
+  [d1, d2].forEach(function (p) { p.style.strokeDasharray = '1'; p.style.strokeDashoffset = '1'; });
+
+  // pop d'apparition de la flèche…
+  animate(arrow, {
+    opacity: [0, 1],
+    scale: [0.7, 1],
+    rotate: [-8, 0],
+    duration: 600,
+    ease: 'outBack',
+    delay: 500
+  });
+  // …puis tracé du corps, enfin la pointe
+  animate(d1, { strokeDashoffset: [1, 0], duration: 700, ease: 'outQuad', delay: 600 });
+  animate(d2, { strokeDashoffset: [1, 0], duration: 320, ease: 'outQuad', delay: 1180 });
+})();
+
+// ============ SECTION UNDERLINES (tracé horizontal au scroll) ============
+(function () {
+  var lines = Array.prototype.slice.call(document.querySelectorAll('.sec-underline'));
+  var animate = window.anime && window.anime.animate;
+  if (!lines.length) return;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // sans anime.js ou en reduced-motion : surlignements affichés tels quels (pas de tracé)
+  if (typeof animate !== 'function' || reduce) return;
+
+  // état initial : tracé masqué (pathLength="1")
+  lines.forEach(function (svg) {
+    Array.prototype.forEach.call(svg.querySelectorAll('path'), function (p) {
+      p.style.strokeDasharray = '1'; p.style.strokeDashoffset = '1';
+    });
+  });
+
+  // même timing/ease que la flèche : tracé horizontal gauche→droite, 700 ms, ease out
+  function drawLine(svg) {
+    animate(svg.querySelectorAll('path'), { strokeDashoffset: [1, 0], duration: 700, ease: 'outQuad' });
+  }
+
+  if (!('IntersectionObserver' in window)) { lines.forEach(drawLine); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { drawLine(e.target); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.6 });
+  lines.forEach(function (svg) { io.observe(svg); });
+})();
+
 // ============ CONTACT FORM ============
 (function () {
   var form = document.getElementById('contact-form');

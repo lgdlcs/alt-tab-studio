@@ -37,10 +37,18 @@ window.addEventListener('scroll', function () {
   function decode(s) { var t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
 
   // dimensionne le calque orange sur une tuile (toutes les tuiles ont la même taille de grille)
-  function sizeLayer(tile) {
+  // garde : si le layout n'est pas prêt (offsetWidth=0), retente au frame suivant — max 5 essais
+  function sizeLayer(tile, attempt) {
     if (!hasAnim) return;
-    morphLayer.style.width = tile.offsetWidth + 'px';
-    morphLayer.style.height = tile.offsetHeight + 'px';
+    var w = tile.offsetWidth, h = tile.offsetHeight;
+    if (w === 0 || h === 0) {
+      if ((attempt || 0) < 5) {
+        requestAnimationFrame(function () { sizeLayer(tile, (attempt || 0) + 1); });
+      }
+      return;
+    }
+    morphLayer.style.width = w + 'px';
+    morphLayer.style.height = h + 'px';
   }
   // place le calque sur la tuile (sans animation) — tokens séparés lisibles par anime v4
   function placeLayer(tile) {
@@ -85,14 +93,26 @@ window.addEventListener('scroll', function () {
   }
 
   // état initial + recalage sur resize (les tuiles gardent une taille de grille égale)
-  if (hasAnim) {
-    sizeLayer(tiles[0]);
-    placeLayer(tiles[0]);
-    window.addEventListener('resize', function () {
+  // on attend fonts.ready + un rAF pour garantir un layout stable avant la première mesure
+  var resizeRaf = 0;
+  function onResize() {
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(function () {
+      resizeRaf = 0;
       var active = tiles[i] || tiles[0];
       sizeLayer(active);
       placeLayer(active);
-    }, { passive: true });
+    });
+  }
+  if (hasAnim) {
+    var fontsReady = (document.fonts && document.fonts.ready) || Promise.resolve();
+    fontsReady.then(function () {
+      requestAnimationFrame(function () {
+        sizeLayer(tiles[0]);
+        placeLayer(tiles[0]);
+      });
+    });
+    window.addEventListener('resize', onResize, { passive: true });
   }
 
   var timer = setInterval(step, 2800);
@@ -143,6 +163,7 @@ window.addEventListener('scroll', function () {
   if (!arrow) return;
   var d1 = arrow.querySelector('.d1');
   var d2 = arrow.querySelector('.d2');
+  if (!d1 || !d2) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // sans anime.js ou en reduced-motion : flèche affichée telle quelle (pas d'apparition)

@@ -33,13 +33,22 @@
 }
 
 * , *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; background: var(--paper); }
 body {
   font-family: var(--body);
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   line-height: 1.6;
   overflow-x: hidden;
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url('images/dust.png') repeat;
+  background-size: 520px auto;
+  opacity: 0.45;
+  mix-blend-mode: multiply;
 }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
@@ -228,7 +237,16 @@ svg { display: block; }
 
 /* ============ SECTIONS ============ */
 .section { padding: 110px 0; position: relative; }
-.section-soft { background: var(--paper-2); }
+.section-soft { background: var(--paper-2); position: relative; }
+.section-soft::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background: url('images/dust.png') repeat;
+  background-size: 520px auto;
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+}
+.section-soft > * { position: relative; }
 .section-ink { background: var(--ink); color: var(--paper); }
 .section-ink .sec-lead { color: var(--cream-soft); }
 
